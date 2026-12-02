@@ -42,3 +42,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## Browser local AI and OCR
+
+Private question answering runs DistilBERT base cased distilled SQuAD (Hugging Face,
+Apache-2.0) using the Xenova ONNX conversion at revision
+`bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d`. It extracts English answer spans;
+it is not a general-purpose conversational model. Source/model card:
+https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad
+https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad
+
+Transformers.js 4.3.2 (Hugging Face, Apache-2.0) and ONNX Runtime Web
+(Microsoft, MIT) perform inference. Tesseract.js 7.0.0 and Tesseract.js-core
+(Apache-2.0) perform local image OCR. English weights are from
+`tesseract-ocr/tessdata_fast` tag 4.1.0 (Apache-2.0):
+https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+
+The build downloads public weights pinned by revision and SHA-256 and copies
+runtime files from the locked npm dependencies. Full licences are served under
+`/ai/licenses/`. Original project MIT licensing does not replace these licences.
+Model binaries are generated build assets and excluded from the source snapshot.
+No private documents, images or prompts are sent with model downloads.

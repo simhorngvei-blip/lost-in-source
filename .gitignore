@@ -13,6 +13,7 @@ node_modules/
 firebase-admin-credentials.json
 FIREBASE_ADMIN_CREDENTIALS
 web/dist/
+web/public/ai/
 web/public/firebase-config.json
 web/public/app-config.json
 .taste-skill/

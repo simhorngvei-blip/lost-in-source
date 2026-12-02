@@ -9,6 +9,9 @@ self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url);
  if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
  if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>caches.match('/index.html')));return;}
+ // Models are downloaded only when requested by the user. Cache public weights
+ // and runtimes for offline inference, never questions or extracted documents.
+ if(url.pathname.startsWith('/ai/')){event.respondWith(caches.open('lost-in-ai-v1').then(async cache=>{const saved=await cache.match(event.request);if(saved)return saved;const response=await fetch(event.request);if(response.ok)await cache.put(event.request,response.clone());return response;}));return;}
  if(PUBLIC_CONFIG.includes(url.pathname)){event.respondWith(fetch(event.request).then(async r=>{if(r.ok){const cache=await caches.open(CACHE);await cache.put(event.request,r.clone());}return r;}).catch(()=>caches.match(event.request)));return;}
  if(ASSETS.includes(url.pathname))event.respondWith(caches.match(event.request).then(r=>r||fetch(event.request)));
 });
