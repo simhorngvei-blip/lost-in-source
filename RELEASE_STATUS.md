@@ -18,9 +18,9 @@ The reviewed MIT source is public at https://github.com/simhorngvei-blip/lost-in
 
 ## Acceptance still requiring external conditions
 
-- OnePlus 13, deliberately last: local model readiness/download, actual offline generation and receipt reading, network/privacy capture, foreground location behavior, and phone notification delivery. No emulator result establishes these.
+- OnePlus 13 checks are deferred at the user's request on 2 December: local model readiness/download, actual offline generation and receipt reading, network/privacy capture, foreground location behavior, and phone notification delivery. Resume when the user is ready. No emulator result establishes these.
 - Native push token registration succeeded, but the automated emulator did not display the test notification within 60 seconds. Browser push registration was denied by automated Chromium. Persistent deduplication is tested; actual phone delivery remains to be accepted.
-- Render HTTP health path is prepared as `/healthz` in the Blueprint and the live endpoint returns 200, but the service setting still needs dashboard access. The connected Render tools cannot update that field.
+- The user reports saving Render's health-check path as `/healthz`. A fresh live probe returned HTTP 200 with `{"status":"ok"}`. The connected Render service read still reports an empty `healthCheckPath`; the saved setting is recorded as user-reported, with independent configuration confirmation pending. No redeploy or settings mutation was performed in this follow-up.
 - Paid Google Places is intentionally disabled. Free OpenStreetMap/Wikipedia discovery is available.
 - The recorded hackathon submission deadline was 1 December 2026, 06:00 MYT. No competition submission or acceptance of legal terms was performed. Existing demo video remains a local review artifact.
 
