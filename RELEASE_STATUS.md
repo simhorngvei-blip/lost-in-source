@@ -1,4 +1,4 @@
-﻿# Release verification — 2 December 2026
+# Release verification — 2 December 2026
 
 The website is live at https://fir-hybrid-ai-bcbdd.web.app. The trusted API remains https://lost-in-api.onrender.com on Render Free; this client release does not change the server deployment or enable billing.
 
@@ -10,13 +10,16 @@ The website is live at https://fir-hybrid-ai-bcbdd.web.app. The trusted API rema
 - Backend: fresh full run passed 81 checks (22 unit/adapter/startup/packaging, 49 service/Rules, 3 callable transport, 7 portable host). Type checking and backend compilation passed.
 - Website: 25 tests passed, TypeScript and production build passed. Production dependency audit found zero known vulnerabilities. PDF.js was updated to 6.2.108 and the gRPC override to 1.14.5.
 - Android: debug APK, test APK, lint and core checks passed. Core contains 21 passing tests. Lint reports zero errors with existing/style warnings. Native local storage/tamper tests (2) and preview UI test (1) passed on the dedicated emulator.
-- Live deployed browser: fresh synthetic account/trip, reviewed itinerary publication, encrypted document import and PDF text extraction, downloaded itinerary and private folder after an offline hard reload, mobile layout without horizontal overflow, and real cloud planning through generation, organiser review, saved draft and version-2 publication. Closing the test trip revokes shared access. AI availability still varies; the tested transient primary failure used one free model fallback.
+- Live deployed browser: fresh synthetic account/trip, reviewed itinerary publication, encrypted document import and PDF text extraction, downloaded itinerary and private folder after an offline hard reload, mobile layout without horizontal overflow, and real cloud planning through generation, organiser review, saved draft and version-2 publication. Closing the test trip revokes shared access without a false connection warning. Account deletion from the library signed out and left zero private document records and zero encryption keys in IndexedDB. AI availability still varies; the tested transient primary failure used one free model fallback.
+
+- Native live acceptance passed on the dedicated emulator in 76 seconds: three synthetic accounts, real Auth and App Check, invitation/chat/readiness, processed photo upload and protected download, published itinerary, exact bill claims/finalisation, repayment upload/confirmation, denial of another member's proof access, revoked member media denial, trip closure and account deletion. Test accounts were queued for normal cleanup. This supersedes the earlier harness invitation-rate-limit failure.
+
+The reviewed MIT source is public at https://github.com/simhorngvei-blip/lost-in-source. Initial code snapshot: `9bf6d674f9746fda197e43af5e2c62a8d8a28755`. Both GitHub web and backend CI passed for that code snapshot: https://github.com/simhorngvei-blip/lost-in-source/actions/runs/46816985970 . The existing private repository and production backend source remain unchanged.
 
 ## Acceptance still requiring external conditions
 
 - OnePlus 13, deliberately last: local model readiness/download, actual offline generation and receipt reading, network/privacy capture, foreground location behavior, and phone notification delivery. No emulator result establishes these.
-- Native live multi-account/App Check/media/bill/revocation/deletion test is being rerun. The first run reached repayment confirmation, then correctly hit the one-minute invitation limit in the test harness. The harness now respects that limit; interrupted synthetic accounts were queued for cleanup. A later result supersedes this note.
-- Browser push registration was denied by the automated Chromium environment. Persistent deduplication is tested; actual delivery is not yet claimed.
+- Native push token registration succeeded, but the automated emulator did not display the test notification within 60 seconds. Browser push registration was denied by automated Chromium. Persistent deduplication is tested; actual phone delivery remains to be accepted.
 - Render HTTP health path is prepared as `/healthz` in the Blueprint and the live endpoint returns 200, but the service setting still needs dashboard access. The connected Render tools cannot update that field.
 - Paid Google Places is intentionally disabled. Free OpenStreetMap/Wikipedia discovery is available.
 - The recorded hackathon submission deadline was 1 December 2026, 06:00 MYT. No competition submission or acceptance of legal terms was performed. Existing demo video remains a local review artifact.

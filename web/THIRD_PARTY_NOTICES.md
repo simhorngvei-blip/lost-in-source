@@ -8,7 +8,7 @@ Map data © OpenStreetMap contributors, [ODbL and attribution](https://www.opens
 
 DM Sans and DM Serif Display are loaded through Google Fonts. Runtime dependencies retain their licenses in their installed packages and lockfile. This notice does not replace those licenses.
 
-## Background Gradient Animation ? Ali Imam / designali-in
+## Background Gradient Animation by Ali Imam / designali-in
 
 Primary 21st.dev source for the ambient destination background:
 https://21st.dev/@designali-in/components/background-gradient-animation
