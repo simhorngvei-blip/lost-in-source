@@ -1,0 +1,5 @@
+{
+  "apiOrigin": "https://YOUR-PRIVATE-API.onrender.com",
+  "siteKey": "YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY",
+  "model": "gemini-3.8-flash"
+}

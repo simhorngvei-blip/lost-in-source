@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><script>let trip;addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='lost-in:workspace')trip=e.data.trip;if(e.data?.type==='lost-in:focus'&&trip)parent.postMessage({type:'lost-in:deliver-destination',destination:trip.destination},location.origin)});parent.postMessage({type:'lost-in:ready'},location.origin)</script>

@@ -1,0 +1,32 @@
+[
+  {
+    "city": "Tokyo",
+    "file": "Skyscrapers_of_Shinjuku_2009_January.jpg",
+    "asset": "destination-0.jpg",
+    "author": "Morio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+    "adaptation": "Resized, JPEG compression and CSS crop"
+  },
+  {
+    "city": "Paris",
+    "file": "Eiffel Tower, Paris.jpg",
+    "asset": "destination-1.jpg",
+    "author": "Kate",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower,_Paris.jpg",
+    "adaptation": "Resized, JPEG compression and CSS crop"
+  },
+  {
+    "city": "Bali",
+    "file": "Bali rice terraces.jpg",
+    "asset": "destination-2.jpg",
+    "author": "Flickr user: Jos Dielis  https://www.flickr.com/photos/dielis/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bali_rice_terraces.jpg",
+    "adaptation": "Resized, JPEG compression and CSS crop"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "tripproof-development",
+  "private": true,
+  "overrides": {
+    "@grpc/grpc-js": "1.14.5"
+  },
+  "scripts": {
+    "test:rules": "firebase emulators:exec --project demo-tripproof --only firestore,storage \"tsx --test tests/rules.test.ts\"",
+    "test:backend": "tsx --test --test-concurrency=1 tests/backend.test.ts tests/places.test.ts tests/portable.test.ts tests/startup.test.ts tests/web-package.test.ts",
+    "test:trips": "firebase emulators:exec --project demo-tripproof --only firestore \"tsx --test tests/trips.test.ts\"",
+    "build:functions": "tsc -p functions/tsconfig.json",
+    "typecheck": "tsc --noEmit -p functions/tsconfig.json",
+    "test": "npm run typecheck && npm run test:backend && npm run test:services && npm run test:transport && npm run test:portable",
+    "test:portable": "firebase emulators:exec --project demo-tripproof --only auth,firestore,storage \"tsx --test tests/portable-host.test.ts\"",
+    "test:services": "firebase emulators:exec --project demo-tripproof --only firestore,storage \"tsx --test --test-concurrency=1 tests/trips.test.ts tests/web-metadata.test.ts tests/features.test.ts tests/media.test.ts tests/read-models.test.ts tests/operations.test.ts tests/account.test.ts tests/rules.test.ts\"",
+    "test:transport": "npm run build:functions && firebase emulators:exec --project demo-tripproof --only auth,functions,firestore,storage \"tsx --test tests/transport.test.ts\""
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "pdf-lib": "1.17.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@types/node": "22.19.0",
+    "firebase": "13.3.0",
+    "firebase-tools": "15.36.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "workspaces": [
+    "functions"
+  ]
+}

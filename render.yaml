@@ -1,0 +1,29 @@
+# No paid services, disks, cron jobs or databases are provisioned by this file.
+# Apply from a repository whose root is build/app in the local workspace.
+previews:
+  generation: off
+services:
+  - type: web
+    name: lost-in-api
+    runtime: node
+    region: singapore
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build:functions
+    startCommand: npm --workspace functions start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.12.0
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: fir-hybrid-ai-bcbdd
+      - key: FIREBASE_ADMIN_CREDENTIALS
+        sync: false
+      - key: SUPABASE_URL
+        value: https://ntrbjjtzheamjubymhet.supabase.co
+      - key: SUPABASE_SERVER_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: lost-in-private

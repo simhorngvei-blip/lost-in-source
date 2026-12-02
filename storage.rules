@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function member(trip) {
+   return request.auth != null
+    && !firestore.exists(/databases/(default)/documents/accountDeletions/$(request.auth.uid))
+    && firestore.exists(/databases/(default)/documents/trips/$(trip))
+    && firestore.get(/databases/(default)/documents/trips/$(trip)).data.get('closed', false) == false
+    && firestore.exists(/databases/(default)/documents/trips/$(trip)/members/$(request.auth.uid))
+    && firestore.get(/databases/(default)/documents/trips/$(trip)/members/$(request.auth.uid)).data.active == true;
+  }
+  // Raw uploads enter through authenticated/App Check protected ingestUpload, never the public Storage API.
+  // Admin SDK saves omit download tokens. Clients receive no public/signed download URL.
+  match /photos/{trip}/{photo}/image {
+   allow read: if member(trip)
+    && firestore.get(/databases/(default)/documents/trips/$(trip)/photos/$(photo)).data.status == 'ready';
+   allow write: if false;
+  }
+  match /evidence/{trip}/{bill}/{upload}/file {
+   allow read: if member(trip)
+    && firestore.get(/databases/(default)/documents/trips/$(trip)/uploads/$(upload)).data.status == 'ready'
+    && firestore.get(/databases/(default)/documents/trips/$(trip)/uploads/$(upload)).data.billId == bill
+    && request.auth.uid in [firestore.get(/databases/(default)/documents/trips/$(trip)/uploads/$(upload)).data.uid,
+                           firestore.get(/databases/(default)/documents/trips/$(trip)/uploads/$(upload)).data.payerUid];
+   allow write: if false;
+  }
+  match /{path=**} { allow read, write: if false; }
+ }
+}

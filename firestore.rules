@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function member(trip) {
+      return request.auth != null
+        && !exists(/databases/$(database)/documents/accountDeletions/$(request.auth.uid))
+        && exists(/databases/$(database)/documents/trips/$(trip))
+        && get(/databases/$(database)/documents/trips/$(trip)).data.get('closed', false) == false
+        && exists(/databases/$(database)/documents/trips/$(trip)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/trips/$(trip)/members/$(request.auth.uid)).data.active == true;
+    }
+    match /users/{uid} {
+      allow read: if request.auth != null && uid == request.auth.uid && !exists(/databases/$(database)/documents/accountDeletions/$(uid));
+      allow create, update: if request.auth != null && uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/accountDeletions/$(uid))
+        && request.resource.data.keys().hasOnly(['displayName'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 80;
+    }
+    match /trips/{trip} {
+      allow read: if member(trip);
+      allow write: if false;
+      match /members/{uid} { allow read: if member(trip); allow write: if false; }
+      match /messages/{id} {
+        allow read: if member(trip);
+        allow create: if false; // sendMessage enforces idempotency, schema and rate limits.
+        allow update, delete: if false;
+      }
+      match /plans/{id} { allow read: if member(trip); allow write: if false; }
+      match /readiness/{uid} {
+        allow read: if member(trip);
+        allow create, update: if false; // setReadiness accepts only a coarse own attestation.
+      }
+      match /photos/{photo} {
+        allow read: if member(trip) && resource.data.status == 'ready';
+        allow write: if false;
+        match /reactions/{uid} {
+          allow read: if member(trip) && get(/databases/$(database)/documents/trips/$(trip)/photos/$(photo)).data.status == 'ready';
+          allow write: if false;
+        }
+      }
+      match /uploads/{upload} {
+        allow read: if member(trip) && (resource.data.uid == request.auth.uid
+          || (resource.data.purpose == 'repayment' && resource.data.payerUid == request.auth.uid));
+        allow write: if false;
+      }
+      match /drafts/{draft} {
+        allow read: if member(trip) && get(/databases/$(database)/documents/trips/$(trip)).data.ownerUid == request.auth.uid;
+        allow write: if false;
+      }
+      match /locations/{uid} {
+        allow get: if member(trip) && resource.data.expiresAt > request.time;
+        allow list, write: if false;
+      }
+      match /sessions/{uid} {
+        allow get: if member(trip) && request.auth.uid == uid && resource.data.expiresAt > request.time;
+        allow list, write: if false;
+      }
+      match /bills/{bill} {
+        allow read: if member(trip);
+        allow write: if false;
+        match /repayments/{proof} {
+          allow get: if member(trip) && request.auth.uid in [resource.data.senderUid, resource.data.payerUid];
+          allow list: if member(trip) && (get(/databases/$(database)/documents/trips/$(trip)/bills/$(bill)).data.payerUid == request.auth.uid || resource.data.senderUid == request.auth.uid);
+          allow write: if false;
+        }
+      }
+    }
+    match /users/{uid}/trips/{trip} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+    match /users/{uid}/notifications/{notice} { allow read: if request.auth != null && request.auth.uid == uid && member(resource.data.tripId); allow write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

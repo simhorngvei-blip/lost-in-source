@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-30T08:38:33.408Z",
+  "projectId": "fir-hybrid-ai-bcbdd",
+  "method": "GET",
+  "target": "nonexistent synthetic trip document",
+  "authenticated": false,
+  "status": 400,
+  "errorStatus": "INVALID_ARGUMENT",
+  "denied": false
+}

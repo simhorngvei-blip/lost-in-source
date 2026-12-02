@@ -1,0 +1,60 @@
+/* Original destination illustrations. Gradients describe the sky, not UI panels. */
+.destination-scene{--sky-top:#c1dce3;--sky-low:#f3e9cb;--far:#9ebabc;--building:#668b91;--edge:#91adb0;--land:#456b74;--windows:#f3d195;position:fixed;inset:0;min-height:100dvh;overflow:hidden;pointer-events:none;z-index:-2;background:linear-gradient(180deg,var(--sky-top),var(--sky-low));isolation:isolate}
+
+.destination-scene[data-phase=night]{--sky-top:#162c43;--sky-low:#425969;--far:#3b5468;--building:#263c51;--edge:#4b6579;--land:#1a2e42;--scene-ink:#fff4db;--windows:#f9cd88}
+.destination-scene[data-phase=dawn]{--sky-top:#a5bdcf;--sky-low:#f4d7b4;--far:#a6a9b0;--building:#7e8f9b;--edge:#adb4b9;--land:#5e7485;--scene-ink:#293c49}
+.destination-scene[data-phase=dusk]{--sky-top:#64758c;--sky-low:#e9b69b;--far:#8f8391;--building:#5c657b;--edge:#a59ba8;--land:#3c4f65;--scene-ink:#192c39}
+.destination-scene[data-kind=pyramid]{--far:#c9ad87;--building:#b99363;--edge:#d7b57c;--land:#c9a571}
+.destination-scene[data-kind=pyramid][data-phase=night]{--far:#695d60;--building:#8b786b;--edge:#ac967a;--land:#5e5658}
+.destination-scene[data-kind=coast]{--far:#85afa0;--building:#4e8993;--edge:#a9d4ca;--land:#527b6a}
+.destination-scene[data-kind=coast][data-phase=night]{--far:#3d6464;--building:#2c586c;--edge:#638c93;--land:#304e4f}
+.destination-scenery{position:absolute;inset:auto 0 -30px;width:100%;height:max(64vh,440px);opacity:.32;pointer-events:none;overflow:visible;transform:translate3d(0,calc(-1 * var(--scroll-drift,0px)),0)}
+.scenery-far{fill:var(--far)}.scenery-building{fill:var(--building)}.scenery-edge{fill:var(--edge);stroke:var(--edge);stroke-width:1}.scenery-ground{fill:var(--land)}
+.city-windows{fill:var(--windows);opacity:.15}.destination-scene[data-phase=night] .city-windows,.destination-scene[data-phase=dusk] .city-windows{opacity:.9}
+.destination-scene[data-phase=night][data-motion=on] .window-bank-1{animation:windows-waking 12s ease-in-out infinite}.destination-scene[data-phase=night][data-motion=on] .window-bank-2{animation:windows-waking 17s -7s ease-in-out infinite}
+.city-tower{stroke:#dc8b70;fill:#f2b191}.train-track{stroke:var(--edge);stroke-width:3;fill:none}.city-train{fill:#eee9dc;stroke:#8099a2;transform:translateX(1020px)}.city-train path:last-child{stroke:#df9a7b}.destination-scene[data-motion=on] .city-train{animation:last-train 32s linear infinite}
+.sky-sun{fill:#fff1bc}.sky-moon{fill:#f7edcc;display:none}.sky-stars{stroke:#e8e0ca;opacity:0}.sky-cloud{fill:#fff8e7;opacity:.65;transform:translateX(0)}.destination-scene[data-motion=on] .sky-cloud{animation:passing-cloud 45s ease-in-out infinite alternate}
+.destination-scene[data-phase=night] .sky-sun{display:none}.destination-scene[data-phase=night] .sky-moon{display:block}.destination-scene[data-phase=night] .sky-stars{opacity:.7}.destination-scene[data-phase=night] .sky-cloud{opacity:.06}
+.sea-lines{stroke:#c4e1d7;transform:translateX(0)}.destination-scene[data-motion=on] .sea-lines{animation:tide-lines 9s ease-in-out infinite alternate}.palm{stroke:var(--land)}.scene-sailboat{fill:#fff0cd}.town-roof{stroke:var(--land)}.mountain-snow{fill:#edf4ef}
+@keyframes windows-waking{0%,100%{opacity:.75}50%{opacity:.32}}@keyframes last-train{from{transform:translateX(430px)}to{transform:translateX(1600px)}}@keyframes passing-cloud{to{transform:translateX(30px)}}@keyframes tide-lines{to{transform:translateX(16px)}}
+
+/* The destination is the canvas of the entire application, never a banner. */
+.workspace:has(>.destination-scene),.offline-trip:has(>.destination-scene){position:relative;isolation:isolate;min-height:100dvh;background:transparent;--wallpaper-surface:var(--paper);--wallpaper-wash:color-mix(in srgb,var(--paper) 52%,transparent);font-family:'DM Sans',sans-serif}
+.workspace:has(>.destination-scene) .workspace-main{background:var(--wallpaper-wash);border-color:transparent;border-radius:0;margin-top:0;min-height:100dvh;position:relative}
+.workspace:has(>.destination-scene){padding-top:0;padding-bottom:0;padding-right:0}
+.workspace:has(>.destination-scene) .sidebar{background:var(--paper);border-right:1px solid var(--line)}
+.workspace:has(>.destination-scene) .mobile-bar{background:var(--paper)}
+.workspace:has(>.destination-scene) .panel,.workspace:has(>.destination-scene) .crew-panel,.offline-trip:has(>.destination-scene) .panel{background:var(--wallpaper-surface)}
+.workspace:has(>.destination-scene) .atmosphere,.offline-trip:has(>.destination-scene) .atmosphere{z-index:-1}
+.workspace:has(>.destination-scene) .workspace-top{margin-bottom:28px}
+.workspace:has(>.destination-scene[data-phase=night]),.offline-trip:has(>.destination-scene[data-phase=night]){--paper:#21384a!important;--ink:#f1f4f5!important;--muted:#c7d5df!important;--accent:#b9deec!important;--soft:#304d60!important;--ground:#152c3e!important;--line:#c5d8e54d;--wallpaper-wash:#152b405c;--wallpaper-surface:#2b4559;color:var(--ink)}
+.workspace:has(>.destination-scene[data-phase=night]) .button:not(.secondary):not(.danger),.offline-trip:has(>.destination-scene[data-phase=night]) .button:not(.secondary):not(.danger){color:#152c3e}
+.workspace:has(>.destination-scene) :is(h1,h2,h3,.empty h3){font-family:'DM Sans',sans-serif;font-style:normal}
+.workspace:has(>.destination-scene) :is(.page-heading h1,.overview-heading h1){font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.65px}
+.workspace:has(>.destination-scene) :is(.panel h2,.section-head h2){font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.25px}
+.workspace:has(>.destination-scene) .empty h3{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.3px}
+.workspace:has(>.destination-scene) .sidebar .wordmark span{font:400 13px/1.5 'DM Sans',sans-serif;letter-spacing:0;color:var(--ink)}
+.workspace:has(>.destination-scene) .sidebar .fine{color:var(--ink)}
+.offline-trip:has(>.destination-scene){max-width:none;padding:28px max(24px,calc((100vw - 1200px)/2));background:var(--wallpaper-wash)}
+.wallpaper-enter{animation:wallpaper-content-in .65s cubic-bezier(.2,.65,.3,1) both}
+@keyframes wallpaper-content-in{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){.workspace:has(>.destination-scene) .sidebar.open{background:var(--paper)}.workspace:has(>.destination-scene) .workspace-top{margin-bottom:24px}.destination-scenery{width:150%;max-width:none;left:auto;right:-15%;height:65vh}}
+@media(max-width:680px){.destination-scenery{width:230%;right:-55%;height:60vh}.workspace:has(>.destination-scene) :is(.page-heading h1,.overview-heading h1){font-size:28px}}
+@media(prefers-reduced-motion:reduce){.destination-scene *, .destination-scene[data-motion=on] *,.wallpaper-enter{animation:none!important;transition:none!important}.destination-scenery{transform:none!important}}
+
+.offline-trip:has(>.destination-scene) :is(h1,h2,h3){font-family:"DM Sans",sans-serif;font-style:normal}.offline-trip:has(>.destination-scene) h1{font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.65px}
+@media(max-width:680px){.offline-trip:has(>.destination-scene) h1{font-size:28px}}
+
+/* Content is opaque; only the quiet canvas carries the destination scenery. */
+.workspace:has(>.destination-scene) .sidebar nav button[aria-current=page]{background:var(--soft);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.workspace:has(>.destination-scene[data-phase=night]) :is(input,textarea,select){background:#192f42;border-color:#718c9d;color:var(--ink)}
+.workspace:has(>.destination-scene) .workspace-main>.fine,.workspace:has(>.destination-scene) .workspace-footer{font-size:13px}
+
+/* 21st.dev / designali-in Background Gradient Animation (MIT), adapted.
+   A restrained ambient layer: solid UI surfaces above it never blur. */
+.destination-gradient-animation{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.18;--ambient-first:var(--sky-low);--ambient-second:var(--far);--ambient-third:var(--edge);--ambient-fourth:var(--building);--ambient-fifth:var(--sky-top)}
+.destination-gradient-field{position:absolute;width:80%;height:90%;left:10%;top:5%;background:radial-gradient(ellipse at center,var(--ambient-color) 0%,transparent 65%);transform-origin:center;animation:destination-ambient-drift 55s ease-in-out infinite alternate;animation-play-state:paused}
+.gradient-field-1{--ambient-color:var(--ambient-first);left:-30%;top:-30%}.gradient-field-2{--ambient-color:var(--ambient-second);left:45%;top:10%;animation-duration:65s;animation-delay:-20s}.gradient-field-3{--ambient-color:var(--ambient-third);left:0;top:50%;animation-duration:70s;animation-delay:-35s}.gradient-field-4{--ambient-color:var(--ambient-fourth);left:50%;top:50%;opacity:.7;animation-duration:80s;animation-delay:-15s}.gradient-field-5{--ambient-color:var(--ambient-fifth);left:15%;top:-20%;animation-duration:75s;animation-delay:-40s}
+.destination-scene[data-motion=on] .destination-gradient-field{animation-play-state:running}
+@keyframes destination-ambient-drift{from{transform:translate3d(-4%,-3%,0) rotate(-5deg)}to{transform:translate3d(4%,3%,0) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.destination-gradient-field{animation:none!important}}

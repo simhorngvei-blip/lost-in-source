@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4eee3"><title>Lost In — Your next chapter</title><link rel="stylesheet" href="calendar.css"><link rel="stylesheet" href="journey.css"></head>
+<body data-stage="calendar">
+<main>
+<div id="lost-in-preview" aria-label="Choose your destination">
+  <div class="li-scene">
+    <div class="li-photos" aria-hidden="true"><div id="photo-placeholder"><span></span></div></div>
+    <div class="li-shade"></div>
+    <div class="li-top"><span>LOST IN _____</span><span>Your next chapter</span></div>
+    <div class="li-center">
+      <div class="li-kicker">YOUR NEXT CHAPTER</div>
+      <h1 class="li-heading">Lost In</h1>
+      <div class="li-flipper" aria-hidden="true">
+        <div class="li-half li-upper"><span>Tokyo</span></div>
+        <div class="li-half li-lower"><span>Tokyo</span></div>
+        <div class="li-leaf"><div class="li-half li-upper"><span>Tokyo</span></div></div>
+        <div class="li-seam"></div>
+      </div>
+      <p class="li-status" aria-live="polite">Somewhere worth getting lost.</p>
+    </div>
+    <form class="li-form" autocomplete="off">
+      <label for="li-destination">Where are we getting lost?</label>
+      <div class="destination-search">
+        <input id="li-destination" type="search" placeholder="City, country, or somewhere else…" maxlength="100" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-results" aria-describedby="destination-help">
+        <ul id="destination-results" role="listbox" aria-label="Destinations" hidden></ul>
+      </div>
+      <small id="destination-help">Search worldwide. Choose a place to start your workspace.</small>
+    </form>
+    <div class="return-path"><button id="already-lost">Already lost? <strong>Dive back in ↗</strong></button><span id="saved-count">Your next chapter is waiting.</span></div>
+    <div class="li-footer"><span class="li-place">JAPAN / TOKYO</span><div class="li-sources"><span id="photo-credit"></span><a href="https://www.geonames.org/" target="_blank" rel="noopener">Places by GeoNames</a></div></div>
+  </div>
+</div>
+
+<dialog id="saved-trips" aria-labelledby="saved-title">
+  <div class="saved-header"><span class="li-kicker">PICK UP WHERE YOU LEFT OFF</span><button id="close-saved" aria-label="Close saved trips">×</button></div>
+  <h2 id="saved-title">Already lost?</h2><p class="saved-intro">Your people. Your plans. Right where you left them.</p>
+  <div id="saved-list"></div><p class="saved-disclosure">Workspaces saved in this browser. Sign in to see your shared trips.</p>
+</dialog>
+<section id="workspace" hidden inert aria-label="Your trip workspace"><iframe id="workspace-frame" title="Lost In trip workspace"></iframe></section>
+<canvas id="swirl-canvas" class="hidden" aria-hidden="true"></canvas>
+<p id="journey-announcement" class="sr-only" aria-live="polite"></p>
+</main>
+<script defer src="cinema.js"></script><script defer src="assets/destinations.js"></script><script defer src="destinations.js"></script><script defer src="assets/place-photos.js"></script><script defer src="destination-backgrounds.js"></script><script defer src="journey-controller.js"></script>
+</body></html>
